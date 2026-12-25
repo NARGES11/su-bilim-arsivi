@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SU | Dijital Bilim Arşivi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f8fc;
+      --surface: #ffffff;
+      --surface-alt: #eaf2fa;
+      --ink: #0f1f33;
+      --muted: #4b617a;
+      --primary: #0277bd;
+      --primary-dark: #014f86;
+      --accent: #00b4d8;
+      --oxygen: #e63946;
+      --hydrogen: #48cae4;
+      --border: #d7e5f3;
+      --shadow: 0 12px 32px rgba(10, 46, 82, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    html[lang="fa"] body {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    .ltr-math {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Header & Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(244, 248, 252, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 16px rgba(2, 119, 189, 0.25);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .quick-nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.45rem 1.25rem 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .quick-nav a:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #062849 0%, #025b94 60%, #0096c7 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 2.6rem 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%);
+      top: -90px;
+      inset-inline-end: -70px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.02rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.9rem;
+      max-width: 680px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .stat-box strong {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    /* Section Card */
+    .archive-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.9rem;
+    }
+
+    .sec-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface-alt);
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      font-weight: 800;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .diagram-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-wide svg {
+      max-width: 860px;
+    }
+
+    .text-content p {
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .info-list li {
+      background: var(--surface-alt);
+      padding: 0.7rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      border-inline-start: 4px solid var(--primary);
+    }
+
+    /* Property Grid */
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .prop-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .prop-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .prop-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--primary-dark);
+      background: #d8eefc;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .prop-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .prop-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Photosynthesis Box */
+    .equation-box {
+      background: linear-gradient(135deg, #e8f7ee, #eff9ff);
+      border: 1px solid #bfe3cc;
+      border-radius: 14px;
+      padding: 1.2rem;
+      text-align: center;
+      margin: 1.1rem 0;
+    }
+
+    .equation-formula {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.95rem, 2.2vw, 1.22rem);
+      font-weight: 700;
+      color: #0b5d3b;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Observation Interactive Card */
+    .obs-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .obs-tab {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .obs-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .obs-panel {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .obs-panel.active {
+      display: block;
+    }
+
+    .obs-panel h3 {
+      margin-bottom: 0.6rem;
+      color: var(--primary-dark);
+    }
+
+    .obs-steps {
+      padding-inline-start: 1.25rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .obs-steps li {
+      margin-bottom: 0.45rem;
+    }
+
+    .reveal-btn {
+      background: var(--primary-dark);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-weight: 600;
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .obs-result {
+      display: none;
+      margin-top: 0.85rem;
+      background: #e1f5fe;
+      border-inline-start: 4px solid var(--primary);
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .obs-result.show {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Animation for water cycle */
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0); opacity: 0.9; }
+      50% { transform: translateY(-6px); opacity: 0.45; }
+    }
+    .anim-evap {
+      animation: floatUp 3s ease-in-out infinite;
+    }
+
+    @media (max-width: 820px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .archive-section {
+        padding: 1.25rem;
+      }
+      .hero {
+        padding: 1.8rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <div class="brand-icon ltr-math">H₂O</div>
+        <div class="brand-text">
+          <strong data-i18n="brand_title">SU | Dijital Bilim Arşivi</strong>
+          <span data-i18n="brand_sub">Molekülden Yaşama Su Bilimi</span>
+        </div>
+      </a>
+
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="fa">FA</button>
+      </div>
+    </div>
+
+    <nav class="quick-nav">
+      <a href="#molecule" data-i18n="nav_molecule">H₂O Şeması</a>
+      <a href="#hbonds" data-i18n="nav_hbonds">Hidrojen Bağları</a>
+      <a href="#properties" data-i18n="nav_props">Özellikler</a>
+      <a href="#solvent" data-i18n="nav_solvent">Çözücü Özelliği</a>
+      <a href="#life" data-i18n="nav_life">Canlılık & Fotosentez</a>
+      <a href="#cycle" data-i18n="nav_cycle">Su Döngüsü</a>
+      <a href="#observation" data-i18n="nav_obs">Bilimsel Gözlem</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="hero-badge" data-i18n="hero_badge">ARŞİV KODU: H2O-01</span>
+      <h1 data-i18n="hero_title">SU | Dijital Bilim Arşivi</h1>
+      <p data-i18n="hero_desc">
+        Yaşamın temel molekülü olan suyun atomik yapısını, hidrojen bağlarını, benzersiz fiziksel-kimyasal özelliklerini ve doğadaki döngüsünü inceleyen açık dijital bilim arşivi.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span data-i18n="stat_formula">Kimyasal Formül</span>
+          <strong class="ltr-math">H₂O</strong>
+        </div>
+        <div class="stat-box">
+          <span data-i18n="stat_angle">Bağ Açısı</span>
+          <strong class="ltr-math">104.5°</strong>
+        </div>
+        <div class="stat-box">
+          <span data-i18n="stat_density">Maks. Yoğunluk (4°C)</span>
+          <strong class="ltr-math">1.00 g/cm³</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. H2O Molecule -->
+    <section id="molecule" class="archive-section">
+      <div class="section-head">
+        <span class="sec-num">01</span>
+        <h2 data-i18n="sec1_title">H₂O Molekülünün Şeması</h2>
+      </div>
+      <div class="two-col">
+        <div class="diagram-box">
+          <svg viewBox="0 0 400 280" aria-label="H2O Molecule Diagram">
+            <!-- Polarity cloud -->
+            <ellipse cx="200" cy="135" rx="150" ry="105" fill="#e3f2fd" stroke="#90caf9" stroke-dasharray="6 5" stroke-width="2" />
+            <!-- Covalent Bonds -->
+            <line x1="200" y1="95" x2="115" y2="180" stroke="#1e3a5f" stroke-width="8" stroke-linecap="round" />
+            <line x1="200" y1="95" x2="285" y2="180" stroke="#1e3a5f" stroke-width="8" stroke-linecap="round" />
+            <!-- Angle arc -->
+            <path d="M 164 131 A 50 50 0 0 0 236 131" fill="none" stroke="#0277bd" stroke-width="2.5" stroke-dasharray="4 3" />
+            <text x="200" y="160" text-anchor="middle" fill="#014f86" font-size="14" font-weight="700">104.5°</text>
+
+            <!-- Oxygen Atom -->
+            <circle cx="200" cy="95" r="42" fill="#e63946" stroke="#fff" stroke-width="3" />
+            <text x="200" y="96" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">O</text>
+            <text x="200" y="116" text-anchor="middle" fill="#ffe5e7" font-size="13" font-weight="700">δ⁻</text>
+
+            <!-- Hydrogen Atoms -->
+            <circle cx="115" cy="180" r="27" fill="#0096c7" stroke="#fff" stroke-width="3" />
+            <text x="115" y="182" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">H</text>
+            <text x="115" y="198" text-anchor="middle" fill="#e0f7fa" font-size="11" font-weight="700">δ⁺</text>
+
+            <circle cx="285" cy="180" r="27" fill="#0096c7" stroke="#fff" stroke-width="3" />
+            <text x="285" y="182" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">H</text>
+            <text x="285" y="198" text-anchor="middle" fill="#e0f7fa" font-size="11" font-weight="700">δ⁺</text>
+
+            <!-- Labels -->
+            <text x="200" y="38" text-anchor="middle" fill="#b71c1c" font-size="13" font-weight="700" data-i18n="svg_oxygen">Oksijen (Kısmi Negatif)</text>
+            <text x="108" y="232" text-anchor="middle" fill="#01579b" font-size="12" font-weight="700" data-i18n="svg_hydrogen">Hidrojen (δ⁺)</text>
+            <text x="292" y="232" text-anchor="middle" fill="#01579b" font-size="12" font-weight="700" data-i18n="svg_hydrogen">Hidrojen (δ⁺)</text>
+            <text x="132" y="130" text-anchor="end" fill="#1e3a5f" font-size="11" font-weight="600" data-i18n="svg_covalent">Kovalent Bağ</text>
+          </svg>
+        </div>
+        <div class="text-content">
+          <p data-i18n="sec1_p1">
+            Bir su molekülü, bir oksijen atomuna polar kovalent bağlarla bağlanmış iki hidrojen atomundan oluşur. Oksijen atomu elektronları daha güçlü çektiği için molekül polar (kutuplu) bir yapı kazanır.
+          </p>
+          <ul class="info-list">
+            <li data-i18n="sec1_li1"><strong>Açısal Geometri:</strong> Oksijen üzerindeki ortaklanmamış 2 elektron çifti nedeniyle bağ açısı 104.5°'dir.</li>
+            <li data-i18n="sec1_li2"><strong>Yük Dağılımı:</strong> Oksijen tarafı kısmi negatif (δ⁻), hidrojen tarafları ise kısmi pozitif (δ⁺) yüklüdür.</li>
+            <li data-i18n="sec1_li3"><strong>Dipol Moment:</strong> Bu asimetrik yük dağılımı suyu güçlü bir elektrik dipolü yapar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Hydrogen Bonds -->
+    <section id="hbonds" class="archive-section">
+      <div class="section-head">
+        <span class="sec-num">02</span>
+        <h2 data-i18n="sec2_title">Hidrojen Bağlarının Açıklaması</h2>
+      </div>
+      <div class="two-col">
+        <div class="text-content">
+          <p data-i18n="sec2_p1">
+            Bir su molekülündeki kısmi pozitif yüklü hidrojen (δ⁺) atomu ile komşu bir su molekülündeki kısmi negatif yüklü oksijen (δ⁻) atomu arasındaki elektrostatik çekim kuvvetine <strong>hidrojen bağı</strong> denir.
+          </p>
+          <ul class="info-list">
+            <li data-i18n="sec2_li1"><strong>Dinamik Ağ:</strong> Sıvı suda her molekül saniyede trilyonlarca kez komşularıyla hidrojen bağı kurup kırar.</li>
+            <li data-i18n="sec2_li2"><strong>Yüksek Kaynama Noktası:</strong> Kovalent bağdan zayıf olmasına rağmen, çok sayıdaki hidrojen bağı suyun oda sıcaklığında sıvı kalmasını sağlar.</li>
+            <li data-i18n="sec2_li3"><strong>Kristal Kafes:</strong> Su donduğunda hidrojen bağları sabitlenerek altıgen boşluklu bir buz kafesi oluşturur.</li>
+          </ul>
+        </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 270" aria-label="Hydrogen Bonds Diagram">
+            <!-- Molecule 1 (Left) -->
+            <line x1="95" y1="135" x2="55" y2="95" stroke="#1e3a5f" stroke-width="5" />
+            <line x1="95" y1="135" x2="135" y2="105" stroke="#1e3a5f" stroke-width="5" />
+            <circle cx="95" cy="135" r="24" fill="#e63946" />
+            <text x="95" y="141" text-anchor="middle" fill="#fff" font-weight="800">O</text>
+            <circle cx="55" cy="95" r="15" fill="#0096c7" />
+            <text x="55" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H</text>
+            <circle cx="135" cy="105" r="15" fill="#0096c7" />
+            <text x="135" y="110" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H</text>
+
+            <!-- Hydrogen Bond 1 -->
+            <line x1="152" y1="105" x2="215" y2="105" stroke="#ff9f1c" stroke-width="4" stroke-dasharray="6 5" />
+
+            <!-- Molecule 2 (Center) -->
+            <line x1="240" y1="105" x2="280" y2="65" stroke="#1e3a5f" stroke-width="5" />
+            <line x1="240" y1="105" x2="265" y2="155" stroke="#1e3a5f" stroke-width="5" />
+            <circle cx="240" cy="105" r="24" fill="#e63946" />
+            <text x="240" y="111" text-anchor="middle" fill="#fff" font-weight="800">O</text>
+            <circle cx="280" cy="65" r="15" fill="#0096c7" />
+            <text x="280" y="70" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H</text>
+            <circle cx="265" cy="155" r="15" fill="#0096c7" />
+            <text x="265" y="160" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H</text>
+
+            <!-- Hydrogen Bond 2 -->
+            <line x1="280" y1="168" x2="325" y2="195" stroke="#ff9f1c" stroke-width="4" stroke-dasharray="6 5" />
+
+            <!-- Molecule 3 (Bottom Right) -->
+            <line x1="345" y1="210" x2="385" y2="180" stroke="#1e3a5f" stroke-width="5" />
+            <line x1="345" y1="210" x2="330" y2="250" stroke="#1e3a5f" stroke-width="5" />
+            <circle cx="345" cy="210" r="24" fill="#e63946" />
+            <text x="345" y="216" text-anchor="middle" fill="#fff" font-weight="800">O</text>
+            <circle cx="385" cy="180" r="15" fill="#0096c7" />
+            <text x="385" y="185" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H</text>
+            <circle cx="330" cy="250" r="15" fill="#0096c7" />
+            <text x="330" y="255" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H</text>
+
+            <!-- Legend -->
+            <line x1="25" y1="230" x2="65" y2="230" stroke="#ff9f1c" stroke-width="4" stroke-dasharray="6 5" />
+            <text x="75" y="234" fill="#b45309" font-size="12" font-weight="700" data-i18n="svg_hbond">Hidrojen Bağı</text>
+
+            <line x1="25" y1="252" x2="65" y2="252" stroke="#1e3a5f" stroke-width="5" />
+            <text x="75" y="256" fill="#1e3a5f" font-size="12" font-weight="700" data-i18n="svg_covbond">Kovalent Bağ</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Physical & Chemical Properties -->
+    <section id="properties" class="archive-section">
+      <div class="section-head">
+        <span class="sec-num">03</span>
+        <h2 data-i18n="sec3_title">Suyun Fiziksel ve Kimyasal Özellikleri</h2>
+      </div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <span class="prop-tag ltr-math">0°C / 100°C</span>
+          <h3 data-i18n="p1_title">Erime ve Kaynama Noktası</h3>
+          <p data-i18n="p1_desc">1 atm basınçta 0°C'de donar, 100°C'de kaynar. Benzer molekül ağırlıklı bileşiklere göre çok yüksektir.</p>
+        </div>
+        <div class="prop-card">
+          <span class="prop-tag ltr-math">+4°C Anomalisi</span>
+          <h3 data-i18n="p2_title">Yoğunluk Farkı</h3>
+          <p data-i18n="p2_desc">Sıvı su +4°C'de en yoğun haline ulaşır. Buzun yoğunluğu sudan düşük olduğu için su üstten donar ve su altı yaşamı korunur.</p>
+        </div>
+        <div class="prop-card">
+          <span class="prop-tag ltr-math">4.184 J/g·K</span>
+          <h3 data-i18n="p3_title">Yüksek Özgül Isı</h3>
+          <p data-i18n="p3_desc">Isınmak ve soğumak için çok enerji gerektirir; bu sayede okyanuslar Dünya'nın iklim dengesini korur.</p>
+        </div>
+        <div class="prop-card">
+          <span class="prop-tag ltr-math">Kohezyon & Adezyon</span>
+          <h3 data-i18n="p4_title">Yüzey Gerilimi ve Kılcallık</h3>
+          <p data-i18n="p4_desc">Su moleküllerinin birbirini çekmesi güçlü yüzey gerilimi yaratır; bitkilerde suyun kökten yapraklara taşınmasını sağlar.</p>
+        </div>
+        <div class="prop-card">
+          <span class="prop-tag ltr-math">pH = 7.0</span>
+          <h3 data-i18n="p5_title">Amfoter Karakter</h3>
+          <p data-i18n="p5_desc">Saf su nötrdür ve kimyasal tepkimelerde ortama göre hem asit (proton verici) hem de baz (proton alıcı) gibi davranabilir.</p>
+        </div>
+        <div class="prop-card">
+          <span class="prop-tag ltr-math">18.015 g/mol</span>
+          <h3 data-i18n="p6_title">Yüksek Buharlaşma Isısı</h3>
+          <p data-i18n="p6_desc">Terleme yoluyla canlıların vücut sıcaklığını düşürmede son derece etkili bir soğutma mekanizması sunar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Solvent Property -->
+    <section id="solvent" class="archive-section">
+      <div class="section-head">
+        <span class="sec-num">04</span>
+        <h2 data-i18n="sec4_title">Çözücü Özelliği (Evrensel Çözücü)</h2>
+      </div>
+      <div class="two-col">
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 250" aria-label="Solvent Hydration Diagram">
+            <!-- Na+ Hydration -->
+            <circle cx="115" cy="125" r="24" fill="#7c3aed" />
+            <text x="115" y="131" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">Na⁺</text>
+            <!-- Surrounding waters facing O toward Na+ -->
+            <circle cx="115" cy="65" r="14" fill="#e63946" /><circle cx="103" cy="48" r="8" fill="#0096c7" /><circle cx="127" cy="48" r="8" fill="#0096c7" />
+            <circle cx="115" cy="185" r="14" fill="#e63946" /><circle cx="103" cy="202" r="8" fill="#0096c7" /><circle cx="127" cy="202" r="8" fill="#0096c7" />
+            <circle cx="55" cy="125" r="14" fill="#e63946" /><circle cx="38" cy="113" r="8" fill="#0096c7" /><circle cx="38" cy="137" r="8" fill="#0096c7" />
+            <circle cx="175" cy="125" r="14" fill="#e63946" /><circle cx="192" cy="113" r="8" fill="#0096c7" /><circle cx="192" cy="137" r="8" fill="#0096c7" />
+
+            <!-- Cl- Hydration -->
+            <circle cx="310" cy="125" r="26" fill="#059669" />
+            <text x="310" y="131" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">Cl⁻</text>
+            <!-- Surrounding waters facing H toward Cl- -->
+            <circle cx="310" cy="52" r="14" fill="#e63946" /><circle cx="300" cy="69" r="8" fill="#0096c7" /><circle cx="320" cy="69" r="8" fill="#0096c7" />
+            <circle cx="310" cy="198" r="14" fill="#e63946" /><circle cx="300" cy="181" r="8" fill="#0096c7" /><circle cx="320" cy="181" r="8" fill="#0096c7" />
+            <circle cx="380" cy="125" r="14" fill="#e63946" /><circle cx="363" cy="115" r="8" fill="#0096c7" /><circle cx="363" cy="135" r="8" fill="#0096c7" />
+            <circle cx="240" cy="125" r="14" fill="#e63946" /><circle cx="257" cy="115" r="8" fill="#0096c7" /><circle cx="257" cy="135" r="8" fill="#0096c7" />
+
+            <text x="115" y="236" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="700" data-i18n="svg_cation">Katyon Sarımı (O⁻ yönelir)</text>
+            <text x="310" y="236" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700" data-i18n="svg_anion">Anyon Sarımı (H⁺ yönelir)</text>
+          </svg>
+        </div>
+        <div class="text-content">
+          <p data-i18n="sec4_p1">
+            Su, kutuplu yapısı sayesinde iyonik bileşikleri (örneğin sofra tuzu NaCl) ve şeker gibi polar molekülleri kolaylıkla çözer. Bu nedenle bilim dünyasında "evrensel çözücü" olarak adlandırılır.
+          </p>
+          <ul class="info-list">
+            <li data-i18n="sec4_li1"><strong>Hidrasyon Kabuğu:</strong> Pozitif iyonların etrafı suyun oksijen (δ⁻) uçlarıyla, negatif iyonların etrafı ise hidrojen (δ⁺) uçlarıyla sarılır.</li>
+            <li data-i18n="sec4_li2"><strong>Biyokimyasal Taşıma:</strong> Hücre içindeki enzimlerin çalışması, kan dolaşımı ve mineral taşınımı suyun çözücü gücü sayesinde gerçekleşir.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Life & Photosynthesis -->
+    <section id="life" class="archive-section">
+      <div class="section-head">
+        <span class="sec-num">05</span>
+        <h2 data-i18n="sec5_title">Canlılık ve Fotosentez</h2>
+      </div>
+      <div class="text-content">
+        <p data-i18n="sec5_p1">
+          Dünya üzerindeki bilinen tüm canlı organizmaların metabolik faaliyetleri sulu ortamda gerçekleşir. İnsan vücudunun yaklaşık %60'ı, birçok bitkinin ise %80-90'ı sudan oluşur.
+        </p>
+        <div class="equation-box">
+          <div class="equation-formula">6CO₂ + 6H₂O <span data-i18n="eq_arrow">⟶ (Işık / Klorofil) ⟶</span> C₆H₁₂O₆ + 6O₂</div>
+        </div>
+        <div class="prop-grid">
+          <div class="prop-card">
+            <h3 data-i18n="life1_title">Elektron Kaynağı</h3>
+            <p data-i18n="life1_desc">Fotosentezin ışığa bağımlı evresinde su molekülleri parçalanır (fotoliz). Açığa çıkan elektronlar enerji üretimini başlatırken, oksijen atmosfere salınır.</p>
+          </div>
+          <div class="prop-card">
+            <h3 data-i18n="life2_title">Turgor Basıncı</h3>
+            <p data-i18n="life2_desc">Bitki hücrelerindeki su basıncı (turgor), otsu bitkilerin dik durmasını ve yaprak gözeneklerinin (stoma) açılıp kapanmasını sağlar.</p>
+          </div>
+          <div class="prop-card">
+            <h3 data-i18n="life3_title">Metabolik Ortam</h3>
+            <p data-i18n="life3_desc">DNA replikasyonu, protein katlanması ve hücresel solunum gibi hayati reaksiyonlar yalnızca sulu çözeltilerde kararlı şekilde ilerler.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Water Cycle -->
+    <section id="cycle" class="archive-section">
+      <div class="section-head">
+        <span class="sec-num">06</span>
+        <h2 data-i18n="sec6_title">Su Döngüsü Çizimi</h2>
+      </div>
+      <div class="diagram-box diagram-wide">
+        <svg viewBox="0 0 760 360" aria-label="Water Cycle Illustration">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d8f0ff" />
+              <stop offset="100%" stop-color="#f5fbff" />
+            </linearGradient>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </linearGradient>
+          </defs>
+
+          <!-- Sky -->
+          <rect x="0" y="0" width="760" height="360" rx="16" fill="url(#skyGrad)" />
+
+          <!-- Sun -->
+          <circle cx="95" cy="68" r="34" fill="#ffb703" />
+          <circle cx="95" cy="68" r="44" fill="#ffb703" opacity="0.22" />
+          <text x="95" y="128" text-anchor="middle" fill="#b45309" font-size="13" font-weight="700" data-i18n="svg_sun">Güneş Enerjisi</text>
+
+          <!-- Mountains -->
+          <polygon points="480,275 615,115 760,275" fill="#64748b" />
+          <polygon points="565,174 615,115 665,174 635,165 615,180 595,165" fill="#f8fafc" />
+          <polygon points="390,275 505,155 615,275" fill="#475569" />
+
+          <!-- Ground & Trees -->
+          <path d="M 320 275 Q 420 250 530 275 L 760 275 L 760 360 L 320 360 Z" fill="#4d7c0f" />
+          <!-- Tree -->
+          <rect x="405" y="228" width="12" height="38" fill="#78350f" />
+          <circle cx="411" cy="215" r="24" fill="#15803d" />
+
+          <!-- Ocean -->
+          <path d="M 0 270 Q 170 262 350 275 L 350 360 L 0 360 Z" fill="url(#seaGrad)" />
+          <text x="165" y="325" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" data-i18n="svg_ocean">Okyanus ve Göller</text>
+
+          <!-- Clouds -->
+          <g fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5">
+            <circle cx="310" cy="72" r="26" />
+            <circle cx="342" cy="64" r="32" />
+            <circle cx="378" cy="74" r="24" />
+            <rect x="305" y="72" width="75" height="26" rx="10" stroke="none" />
+
+            <circle cx="535" cy="68" r="26" />
+            <circle cx="570" cy="58" r="32" />
+            <circle cx="606" cy="70" r="25" />
+            <rect x="530" y="68" width="80" height="26" rx="10" stroke="none" />
+          </g>
+          <text x="455" y="74" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700" data-i18n="svg_cond">Yoğuşma</text>
+
+          <!-- Evaporation Arrows -->
+          <g class="anim-evap" stroke="#0284c7" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M 120 245 Q 110 205 125 165" />
+            <path d="M 118 172 L 125 163 L 132 173" />
+            <path d="M 210 245 Q 200 205 215 165" />
+            <path d="M 208 172 L 215 163 L 222 173" />
+          </g>
+          <text x="168" y="152" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="700" data-i18n="svg_evap">Buharlaşma</text>
+
+          <!-- Transpiration -->
+          <g class="anim-evap" stroke="#15803d" stroke-width="2.5" fill="none" stroke-linecap="round">
+            <path d="M 411 180 Q 402 150 412 125" />
+            <path d="M 406 132 L 412 124 L 418 132" />
+          </g>
+          <text x="411" y="114" text-anchor="middle" fill="#166534" font-size="12" font-weight="700" data-i18n="svg_transp">Terleme</text>
+
+          <!-- Precipitation -->
+          <g stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5 5">
+            <line x1="540" y1="102" x2="528" y2="150" />
+            <line x1="565" y1="102" x2="553" y2="150" />
+            <line x1="590" y1="102" x2="578" y2="150" />
+          </g>
+          <text x="645" y="128" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700" data-i18n="svg_precip">Yağış</text>
+
+          <!-- Runoff -->
+          <path d="M 525 225 Q 465 255 340 278" fill="none" stroke="#0ea5e9" stroke-width="5" stroke-linecap="round" />
+          <text x="495" y="298" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700" data-i18n="svg_runoff">Yüzeysel Akış</text>
+        </svg>
+      </div>
+      <p style="margin-top: 1rem; color: var(--muted);" data-i18n="sec6_p1">
+        Güneş enerjisiyle okyanuslardan buharlaşan ve bitkilerden terleme yoluyla atmosfere karışan su, soğuk hava tabakalarında yoğuşarak bulutları oluşturur. Yağış olarak yeryüzüne dönen su, nehirler ve yeraltı suları aracılığıyla tekrar denizlere ulaşır.
+      </p>
+    </section>
+
+    <!-- 7. Small Scientific Observation -->
+    <section id="observation" class="archive-section">
+      <div class="section-head">
+        <span class="sec-num">07</span>
+        <h2 data-i18n="sec7_title">Küçük Bilimsel Gözlem</h2>
+      </div>
+
+      <div class="obs-tabs">
+        <button class="obs-tab active" data-obs="obs1" data-i18n="obs1_tab">Gözlem 1: Madeni Para ve Yüzey Gerilimi</button>
+        <button class="obs-tab" data-obs="obs2" data-i18n="obs2_tab">Gözlem 2: Buzun Yoğunluk Anomalisi</button>
+      </div>
+
+      <div id="obs1" class="obs-panel active">
+        <h3 data-i18n="obs1_title">Bir Madeni Paranın Üzerine Kaç Damla Su Sığar?</h3>
+        <ol class="obs-steps">
+          <li data-i18n="obs1_s1">Düz bir masaya temiz ve kuru bir madeni para koyun.</li>
+          <li data-i18n="obs1_s2">Bir damlalık yardımıyla paranın tam ortasına yavaşça birer damla su damlatın.</li>
+          <li data-i18n="obs1_s3">Su taşmadan önce yüzeyde oluşan kubbe şeklini yandan gözlemleyin.</li>
+        </ol>
+        <button class="reveal-btn" onclick="toggleResult('res1')" data-i18n="obs_btn">Bilimsel Açıklamayı Göster</button>
+        <div id="res1" class="obs-result" data-i18n="obs1_res">
+          <strong>Sonuç:</strong> Paranın büyüklüğüne bağlı olarak 20 ila 40 damla su taşmadan durabilir. Hidrojen bağlarının oluşturduğu kohezyon kuvveti, su yüzeyinde esnek bir zar gibi davranan yüksek yüzey gerilimi yaratır.
+        </div>
+      </div>
+
+      <div id="obs2" class="obs-panel">
+        <h3 data-i18n="obs2_title">Buz Neden Suyun Üzerinde Yüzer?</h3>
+        <ol class="obs-steps">
+          <li data-i18n="obs2_s1">Şeffaf bir bardağı oda sıcaklığında su ile doldurun.</li>
+          <li data-i18n="obs2_s2">İçine birkaç adet buz küpü bırakın ve bardağa yandan bakın.</li>
+          <li data-i18n="obs2_s3">Buzun ne kadarlık kısmının suyun altında, ne kadarının üstünde kaldığını gözlemleyin.</li>
+        </ol>
+        <button class="reveal-btn" onclick="toggleResult('res2')" data-i18n="obs_btn">Bilimsel Açıklamayı Göster</button>
+        <div id="res2" class="obs-result" data-i18n="obs2_res">
+          <strong>Sonuç:</strong> Buzun yaklaşık %90'ı su altında, %10'u su üstünde kalır. Donma sırasında su molekülleri hidrojen bağları nedeniyle geniş boşluklu altıgen bir kristal yapı oluşturur; bu da buzun yoğunluğunu (~0.917 g/cm³) sıvı sudan daha düşük yapar.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer_text">SU | Dijital Bilim Arşivi — Açık Bilim ve Eğitim Projesi</p>
+  </footer>
+
+  <script>
+    const translations = {
+      tr: {
+        brand_title: "SU | Dijital Bilim Arşivi",
+        brand_sub: "Molekülden Yaşama Su Bilimi",
+        nav_molecule: "H₂O Şeması",
+        nav_hbonds: "Hidrojen Bağları",
+        nav_props: "Özellikler",
+        nav_solvent: "Çözücü Özelliği",
+        nav_life: "Canlılık & Fotosentez",
+        nav_cycle: "Su Döngüsü",
+        nav_obs: "Bilimsel Gözlem",
+        hero_badge: "ARŞİV KODU: H2O-01",
+        hero_title: "SU | Dijital Bilim Arşivi",
+        hero_desc: "Yaşamın temel molekülü olan suyun atomik yapısını, hidrojen bağlarını, benzersiz fiziksel-kimyasal özelliklerini ve doğadaki döngüsünü inceleyen açık dijital bilim arşivi.",
+        stat_formula: "Kimyasal Formül",
+        stat_angle: "Bağ Açısı",
+        stat_density: "Maks. Yoğunluk (4°C)",
+        sec1_title: "H₂O Molekülünün Şeması",
+        sec1_p1: "Bir su molekülü, bir oksijen atomuna polar kovalent bağlarla bağlanmış iki hidrojen atomundan oluşur. Oksijen atomu elektronları daha güçlü çektiği için molekül polar (kutuplu) bir yapı kazanır.",
+        sec1_li1: "<strong>Açısal Geometri:</strong> Oksijen üzerindeki ortaklanmamış 2 elektron çifti nedeniyle bağ açısı 104.5°'dir.",
+        sec1_li2: "<strong>Yük Dağılımı:</strong> Oksijen tarafı kısmi negatif (δ⁻), hidrojen tarafları ise kısmi pozitif (δ⁺) yüklüdür.",
+        sec1_li3: "<strong>Dipol Moment:</strong> Bu asimetrik yük dağılımı suyu güçlü bir elektrik dipolü yapar.",
+        svg_oxygen: "Oksijen (Kısmi Negatif)",
+        svg_hydrogen: "Hidrojen (δ⁺)",
+        svg_covalent: "Kovalent Bağ",
+        sec2_title: "Hidrojen Bağlarının Açıklaması",
+        sec2_p1: "Bir su molekülündeki kısmi pozitif yüklü hidrojen (δ⁺) atomu ile komşu bir su molekülündeki kısmi negatif yüklü oksijen (δ⁻) atomu arasındaki elektrostatik çekim kuvvetine <strong>hidrojen bağı</strong> denir.",
+        sec2_li1: "<strong>Dinamik Ağ:</strong> Sıvı suda her molekül saniyede trilyonlarca kez komşularıyla hidrojen bağı kurup kırar.",
+        sec2_li2: "<strong>Yüksek Kaynama Noktası:</strong> Kovalent bağdan zayıf olmasına rağmen, çok sayıdaki hidrojen bağı suyun oda sıcaklığında sıvı kalmasını sağlar.",
+        sec2_li3: "<strong>Kristal Kafes:</strong> Su donduğunda hidrojen bağları sabitlenerek altıgen boşluklu bir buz kafesi oluşturur.",
+        svg_hbond: "Hidrojen Bağı",
+        svg_covbond: "Kovalent Bağ",
+        sec3_title: "Suyun Fiziksel ve Kimyasal Özellikleri",
+        p1_title: "Erime ve Kaynama Noktası",
+        p1_desc: "1 atm basınçta 0°C'de donar, 100°C'de kaynar. Benzer molekül ağırlıklı bileşiklere göre çok yüksektir.",
+        p2_title: "Yoğunluk Farkı",
+        p2_desc: "Sıvı su +4°C'de en yoğun haline ulaşır. Buzun yoğunluğu sudan düşük olduğu için su üstten donar ve su altı yaşamı korunur.",
+        p3_title: "Yüksek Özgül Isı",
+        p3_desc: "Isınmak ve soğumak için çok enerji gerektirir; bu sayede okyanuslar Dünya'nın iklim dengesini korur.",
+        p4_title: "Yüzey Gerilimi ve Kılcallık",
+        p4_desc: "Su moleküllerinin birbirini çekmesi güçlü yüzey gerilimi yaratır; bitkilerde suyun kökten yapraklara taşınmasını sağlar.",
+        p5_title: "Amfoter Karakter",
+        p5_desc: "Saf su nötrdür ve kimyasal tepkimelerde ortama göre hem asit (proton verici) hem de baz (proton alıcı) gibi davranabilir.",
+        p6_title: "Yüksek Buharlaşma Isısı",
+        p6_desc: "Terleme yoluyla canlıların vücut sıcaklığını düşürmede son derece etkili bir soğutma mekanizması sunar.",
+        sec4_title: "Çözücü Özelliği (Evrensel Çözücü)",
+        sec4_p1: "Su, kutuplu yapısı sayesinde iyonik bileşikleri (örneğin sofra tuzu NaCl) ve şeker gibi polar molekülleri kolaylıkla çözer. Bu nedenle bilim dünyasında \"evrensel çözücü\" olarak adlandırılır.",
+        sec4_li1: "<strong>Hidrasyon Kabuğu:</strong> Pozitif iyonların etrafı suyun oksijen (δ⁻) uçlarıyla, negatif iyonların etrafı ise hidrojen (δ⁺) uçlarıyla sarılır.",
+        sec4_li2: "<strong>Biyokimyasal Taşıma:</strong> Hücre içindeki enzimlerin çalışması, kan dolaşımı ve mineral taşınımı suyun çözücü gücü sayesinde gerçekleşir.",
+        svg_cation: "Katyon Sarımı (O⁻ yönelir)",
+        svg_anion: "Anyon Sarımı (H⁺ yönelir)",
+        sec5_title: "Canlılık ve Fotosentez",
+        sec5_p1: "Dünya üzerindeki bilinen tüm canlı organizmaların metabolik faaliyetleri sulu ortamda gerçekleşir. İnsan vücudunun yaklaşık %60'ı, birçok bitkinin ise %80-90'ı sudan oluşur.",
+        eq_arrow: "⟶ (Işık / Klorofil) ⟶",
+        life1_title: "Elektron Kaynağı",
+        life1_desc: "Fotosentezin ışığa bağımlı evresinde su molekülleri parçalanır (fotoliz). Açığa çıkan elektronlar enerji üretimini başlatırken, oksijen atmosfere salınır.",
+        life2_title: "Turgor Basıncı",
+        life2_desc: "Bitki hücrelerindeki su basıncı (turgor), otsu bitkilerin dik durmasını ve yaprak gözeneklerinin (stoma) açılıp kapanmasını sağlar.",
+        life3_title: "Metabolik Ortam",
+        life3_desc: "DNA replikasyonu, protein katlanması ve hücresel solunum gibi hayati reaksiyonlar yalnızca sulu çözeltilerde kararlı şekilde ilerler.",
+        sec6_title: "Su Döngüsü Çizimi",
+        svg_sun: "Güneş Enerjisi",
+        svg_ocean: "Okyanus ve Göller",
+        svg_cond: "Yoğuşma",
+        svg_evap: "Buharlaşma",
+        svg_transp: "Terleme",
+        svg_precip: "Yağış",
+        svg_runoff: "Yüzeysel Akış",
+        sec6_p1: "Güneş enerjisiyle okyanuslardan buharlaşan ve bitkilerden terleme yoluyla atmosfere karışan su, soğuk hava tabakalarında yoğuşarak bulutları oluşturur. Yağış olarak yeryüzüne dönen su, nehirler ve yeraltı suları aracılığıyla tekrar denizlere ulaşır.",
+        sec7_title: "Küçük Bilimsel Gözlem",
+        obs1_tab: "Gözlem 1: Madeni Para ve Yüzey Gerilimi",
+        obs2_tab: "Gözlem 2: Buzun Yoğunluk Anomalisi",
+        obs1_title: "Bir Madeni Paranın Üzerine Kaç Damla Su Sığar?",
+        obs1_s1: "Düz bir masaya temiz ve kuru bir madeni para koyun.",
+        obs1_s2: "Bir damlalık yardımıyla paranın tam ortasına yavaşça birer damla su damlatın.",
+        obs1_s3: "Su taşmadan önce yüzeyde oluşan kubbe şeklini yandan gözlemleyin.",
+        obs_btn: "Bilimsel Açıklamayı Göster",
+        obs1_res: "<strong>Sonuç:</strong> Paranın büyüklüğüne bağlı olarak 20 ila 40 damla su taşmadan durabilir. Hidrojen bağlarının oluşturduğu kohezyon kuvveti, su yüzeyinde esnek bir zar gibi davranan yüksek yüzey gerilimi yaratır.",
+        obs2_title: "Buz Neden Suyun Üzerinde Yüzer?",
+        obs2_s1: "Şeffaf bir bardağı oda sıcaklığında su ile doldurun.",
+        obs2_s2: "İçine birkaç adet buz küpü bırakın ve bardağa yandan bakın.",
+        obs2_s3: "Buzun ne kadarlık kısmının suyun altında, ne kadarının üstünde kaldığını gözlemleyin.",
+        obs2_res: "<strong>Sonuç:</strong> Buzun yaklaşık %90'ı su altında, %10'u su üstünde kalır. Donma sırasında su molekülleri hidrojen bağları nedeniyle geniş boşluklu altıgen bir kristal yapı oluşturur; bu da buzun yoğunluğunu (~0.917 g/cm³) sıvı sudan daha düşük yapar.",
+        footer_text: "SU | Dijital Bilim Arşivi — Açık Bilim ve Eğitim Projesi"
+      },
+      en: {
+        brand_title: "WATER | Digital Science Archive",
+        brand_sub: "Water Science from Molecule to Life",
+        nav_molecule: "H₂O Diagram",
+        nav_hbonds: "Hydrogen Bonds",
+        nav_props: "Properties",
+        nav_solvent: "Solvent Action",
+        nav_life: "Life & Photosynthesis",
+        nav_cycle: "Water Cycle",
+        nav_obs: "Science Observation",
+        hero_badge: "ARCHIVE CODE: H2O-01",
+        hero_title: "WATER | Digital Science Archive",
+        hero_desc: "An open digital science archive exploring the atomic structure, hydrogen bonding, unique physical-chemical properties, and natural cycle of water—the essential molecule of life.",
+        stat_formula: "Chemical Formula",
+        stat_angle: "Bond Angle",
+        stat_density: "Max. Density (4°C)",
+        sec1_title: "Diagram of the H₂O Molecule",
+        sec1_p1: "A water molecule consists of two hydrogen atoms bonded to a single oxygen atom via polar covalent bonds. Because oxygen attracts electrons more strongly, the molecule becomes polar.",
+        sec1_li1: "<strong>Bent Geometry:</strong> Due to two lone electron pairs on oxygen, the H–O–H bond angle is 104.5°.",
+        sec1_li2: "<strong>Charge Distribution:</strong> The oxygen side carries a partial negative charge (δ⁻), while the hydrogen atoms carry partial positive charges (δ⁺).",
+        sec1_li3: "<strong>Dipole Moment:</strong> This asymmetric charge distribution makes water a strong electric dipole.",
+        svg_oxygen: "Oxygen (Partial Negative)",
+        svg_hydrogen: "Hydrogen (δ⁺)",
+        svg_covalent: "Covalent Bond",
+        sec2_title: "Explanation of Hydrogen Bonds",
+        sec2_p1: "The electrostatic attraction between a partially positive hydrogen atom (δ⁺) of one water molecule and a partially negative oxygen atom (δ⁻) of a neighboring molecule is called a <strong>hydrogen bond</strong>.",
+        sec2_li1: "<strong>Dynamic Network:</strong> In liquid water, each molecule forms and breaks hydrogen bonds with neighbors trillions of times per second.",
+        sec2_li2: "<strong>High Boiling Point:</strong> Though weaker than covalent bonds, numerous hydrogen bonds keep water liquid at room temperature.",
+        sec2_li3: "<strong>Crystal Lattice:</strong> When frozen, hydrogen bonds lock into an open hexagonal ice lattice.",
+        svg_hbond: "Hydrogen Bond",
+        svg_covbond: "Covalent Bond",
+        sec3_title: "Physical and Chemical Properties of Water",
+        p1_title: "Melting & Boiling Points",
+        p1_desc: "Freezes at 0°C and boils at 100°C at 1 atm—remarkably high compared to compounds of similar molar mass.",
+        p2_title: "Density Anomaly",
+        p2_desc: "Liquid water reaches maximum density at +4°C. Because ice is less dense than liquid water, lakes freeze from the top down, protecting aquatic life.",
+        p3_title: "High Specific Heat",
+        p3_desc: "Requires substantial energy to warm up or cool down, enabling oceans to stabilize Earth's climate.",
+        p4_title: "Surface Tension & Capillarity",
+        p4_desc: "Cohesion between water molecules creates strong surface tension and helps pull water from plant roots to leaves.",
+        p5_title: "Amphoteric Nature",
+        p5_desc: "Pure water is neutral and can act as either an acid (proton donor) or a base (proton acceptor) depending on the reaction.",
+        p6_title: "High Heat of Vaporization",
+        p6_desc: "Provides an efficient evaporative cooling mechanism for living organisms through sweating and transpiration.",
+        sec4_title: "Solvent Property (Universal Solvent)",
+        sec4_p1: "Thanks to its polarity, water readily dissolves ionic compounds (such as table salt, NaCl) and polar molecules like sugar, earning the title \"universal solvent\".",
+        sec4_li1: "<strong>Hydration Shell:</strong> Positive ions are surrounded by water's oxygen ends (δ⁻), while negative ions are surrounded by hydrogen ends (δ⁺).",
+        sec4_li2: "<strong>Biochemical Transport:</strong> Enzyme activity, blood circulation, and mineral transport inside cells all depend on water's solvent power.",
+        svg_cation: "Cation Shell (O⁻ faces in)",
+        svg_anion: "Anion Shell (H⁺ faces in)",
+        sec5_title: "Life and Photosynthesis",
+        sec5_p1: "All known living organisms carry out their metabolic processes in aqueous environments. Water makes up roughly 60% of the human body and 80–90% of most plants.",
+        eq_arrow: "⟶ (Light / Chlorophyll) ⟶",
+        life1_title: "Electron Source",
+        life1_desc: "During the light-dependent reactions of photosynthesis, water molecules are split (photolysis), supplying electrons for energy production and releasing oxygen.",
+        life2_title: "Turgor Pressure",
+        life2_desc: "Internal water pressure (turgor) keeps herbaceous plants upright and regulates the opening and closing of leaf stomata.",
+        life3_title: "Metabolic Medium",
+        life3_desc: "Vital reactions such as DNA replication, protein folding, and cellular respiration proceed stably only in aqueous solutions.",
+        sec6_title: "Water Cycle Illustration",
+        svg_sun: "Solar Energy",
+        svg_ocean: "Oceans & Lakes",
+        svg_cond: "Condensation",
+        svg_evap: "Evaporation",
+        svg_transp: "Transpiration",
+        svg_precip: "Precipitation",
+        svg_runoff: "Surface Runoff",
+        sec6_p1: "Driven by solar energy, water evaporates from oceans and transpires from plants into the atmosphere, condenses in cooler air layers to form clouds, and returns via precipitation and runoff back to the seas.",
+        sec7_title: "Small Scientific Observation",
+        obs1_tab: "Observation 1: Coin & Surface Tension",
+        obs2_tab: "Observation 2: Ice Density Anomaly",
+        obs1_title: "How Many Drops of Water Fit on a Coin?",
+        obs1_s1: "Place a clean, dry coin on a flat table.",
+        obs1_s2: "Using a dropper, slowly add water one drop at a time onto the center of the coin.",
+        obs1_s3: "Observe from the side how a dome forms on top before overflowing.",
+        obs_btn: "Show Scientific Explanation",
+        obs1_res: "<strong>Result:</strong> Depending on coin size, 20 to 40 drops can sit without spilling. Cohesion from hydrogen bonds creates high surface tension that behaves like an elastic skin.",
+        obs2_title: "Why Does Ice Float on Water?",
+        obs2_s1: "Fill a clear glass with room-temperature water.",
+        obs2_s2: "Drop a few ice cubes inside and inspect from the side.",
+        obs2_s3: "Observe how much of the ice stays submerged versus above the surface.",
+        obs2_res: "<strong>Result:</strong> About 90% of the ice stays below the surface and 10% above. During freezing, hydrogen bonds arrange molecules into a spacious hexagonal crystal lattice, lowering ice's density (~0.917 g/cm³) below liquid water.",
+        footer_text: "WATER | Digital Science Archive — Open Science & Education Project"
+      },
+      fa: {
+        brand_title: "آب | آرشیو دیجیتال علم",
+        brand_sub: "علم آب از مولکول تا حیات",
+        nav_molecule: "ساختار H₂O",
+        nav_hbonds: "پیوند هیدروژنی",
+        nav_props: "ویژگی‌ها",
+        nav_solvent: "خاصیت حلالیت",
+        nav_life: "حیات و فتوسنتز",
+        nav_cycle: "چرخه آب",
+        nav_obs: "مشاهده علمی",
+        hero_badge: "کد آرشیو: H2O-01",
+        hero_title: "آب | آرشیو دیجیتال علم",
+        hero_desc: "آرشیو علمی دیجیتال برای بررسی ساختار اتمی آب، پیوندهای هیدروژنی، ویژگی‌های منحصربه‌فرد فیزیکی و شیمیایی، نقش آن در حیات و چرخه طبیعی آب در زمین.",
+        stat_formula: "فرمول شیمیایی",
+        stat_angle: "زاویه پیوند",
+        stat_density: "بیشینه چگالی (4°C)",
+        sec1_title: "طرحواره مولکول H₂O",
+        sec1_p1: "یک مولکول آب از دو اتم هیدروژن تشکیل شده که با پیوندهای کووالانسی قطبی به یک اتم اکسیژن متصل‌اند. چون اکسیژن الکترون‌ها را قوی‌تر جذب می‌کند، مولکول ساختار قطبی پیدا می‌کند.",
+        sec1_li1: "<strong>هندسه خمیده:</strong> به دلیل وجود دو جفت الکترون ناپیوندی روی اکسیژن، زاویه پیوند برابر با ۱۰۴.۵ درجه است.",
+        sec1_li2: "<strong>توزیع بار:</strong> سمت اکسیژن دارای بار جزئی منفی (δ⁻) و سمت هیدروژن‌ها دارای بار جزئی مثبت (δ⁺) است.",
+        sec1_li3: "<strong>گشتاور دوقطبی:</strong> این توزیع نامتقارن بار، آب را به یک دوقطبی الکتریکی قوی تبدیل می‌کند.",
+        svg_oxygen: "اکسیژن (بار منفی)",
+        svg_hydrogen: "هیدروژن (δ⁺)",
+        svg_covalent: "پیوند کووالانسی",
+        sec2_title: "توضیح پیوندهای هیدروژنی",
+        sec2_p1: "جاذبه الکترواستاتیک بین اتم هیدروژن با بار جزئی مثبت (δ⁺) در یک مولکول آب و اتم اکسیژن با بار جزئی منفی (δ⁻) در مولکول مجاور، <strong>پیوند هیدروژنی</strong> نام دارد.",
+        sec2_li1: "<strong>شبکه پویا:</strong> در آب مایع، هر مولکول در هر ثانیه تریلیون‌ها بار با مولکول‌های اطراف پیوند هیدروژنی می‌سازد و می‌شکند.",
+        sec2_li2: "<strong>نقطه جوش بالا:</strong> با وجود ضعیف‌تر بودن از پیوند کووالانسی، تعداد زیاد پیوندهای هیدروژنی باعث مایع ماندن آب در دمای اتاق می‌شود.",
+        sec2_li3: "<strong>شبکه بلوری یخ:</strong> هنگام انجماد، پیوندهای هیدروژنی قفل شده و ساختار شش‌ضلعیِ فضای‌دار یخ را می‌سازند.",
+        svg_hbond: "پیوند هیدروژنی",
+        svg_covbond: "پیوند کووالانسی",
+        sec3_title: "ویژگی‌های فیزیکی و شیمیایی آب",
+        p1_title: "نقطه ذوب و جوش",
+        p1_desc: "در فشار ۱ اتمسفر در ۰ درجه سانتی‌گراد منجمد و در ۱۰۰ درجه می‌جوشد که نسبت به مولکول‌های هم‌جرم بسیار بالاست.",
+        p2_title: "ناهنجاری چگالی",
+        p2_desc: "آب مایع در ۴+ درجه بیشترین چگالی را دارد. چون یخ سبک‌تر از آب است، دریاچه‌ها از بالا یخ می‌زنند و حیات زیر آب حفظ می‌شود.",
+        p3_title: "ظرفیت گرمایی ویژه بالا",
+        p3_desc: "برای گرم یا سرد شدن به انرژی زیادی نیاز دارد؛ به همین دلیل اقیانوس‌ها تعادل اقلیمی زمین را حفظ می‌کنند.",
+        p4_title: "کشش سطحی و مویینگی",
+        p4_desc: "هم‌چسبی مولکول‌های آب کشش سطحی بالایی ایجاد کرده و به بالا رفتن آب از ریشه تا برگ گیاهان کمک می‌کند.",
+        p5_title: "خاصیت آمفوتری",
+        p5_desc: "آب خالص خنثی است و در واکنش‌های شیمیایی بسته به محیط می‌تواند نقش اسید یا باز را ایفا کند.",
+        p6_title: "گرمای تبخیر بالا",
+        p6_desc: "از طریق تعریق، سازوکار بسیار مؤثری برای خنک نگه داشتن دمای بدن جانداران فراهم می‌کند.",
+        sec4_title: "خاصیت حلالیت (حلال جهانی)",
+        sec4_p1: "آب به دلیل ساختار قطبی خود، ترکیبات یونی (مانند نمک طعام NaCl) و مولکول‌های قطبی مانند قند را به‌راحتی در خود حل می‌کند؛ از این رو به آن «حلال جهانی» می‌گویند.",
+        sec4_li1: "<strong>پوسته آب‌پوشی:</strong> یون‌های مثبت توسط سرهای اکسیژن (δ⁻) و یون‌های منفی توسط سرهای هیدروژن (δ⁺) احاطه می‌شوند.",
+        sec4_li2: "<strong>انتقال زیست‌شیمیایی:</strong> عملکرد آنزیم‌ها، گردش خون و انتقال مواد معدنی در سلول‌ها به کمک قدرت حلالیت آب انجام می‌شود.",
+        svg_cation: "احاطه کاتیون (سمت O⁻)",
+        svg_anion: "احاطه آنیون (سمت H⁺)",
+        sec5_title: "حیات و فتوسنتز",
+        sec5_p1: "تمامی فعالیت‌های متابولیکی جانداران شناخته‌شده روی زمین در محیط آبی انجام می‌شود. حدود ۶۰٪ بدن انسان و ۸۰ تا ۹۰٪ بافت بسیاری از گیاهان از آب تشکیل شده است.",
+        eq_arrow: "⟶ (نور / کلروفیل) ⟶",
+        life1_title: "منبع الکترون",
+        life1_desc: "در مرحله نوری فتوسنتز، مولکول‌های آب شکسته می‌شوند (فتولیز)؛ الکترون‌های آزادشده انرژی می‌سازند و اکسیژن به جو آزاد می‌شود.",
+        life2_title: "فشار تورژسانس",
+        life2_desc: "فشار آب درون سلول‌های گیاهی باعث استوار ماندن گیاهان علفی و باز و بسته شدن روزنه‌های برگ می‌شود.",
+        life3_title: "محیط متابولیک",
+        life3_desc: "واکنش‌های حیاتی مانند همانندسازی DNA، تاخوردگی پروتئین‌ها و تنفس سلولی فقط در محلول‌های آبی پایدارند.",
+        sec6_title: "طراحی چرخه آب",
+        svg_sun: "انرژی خورشید",
+        svg_ocean: "اقیانوس و دریاچه‌ها",
+        svg_cond: "میعان",
+        svg_evap: "تبخیر",
+        svg_transp: "تعرق",
+        svg_precip: "بارش",
+        svg_runoff: "روان‌آب سطحی",
+        sec6_p1: "آبی که با انرژی خورشید از اقیانوس‌ها تبخیر و از گیاهان تعرق می‌شود، در لایه‌های سرد جو میعان یافته و ابرها را می‌سازد؛ سپس به صورت بارش به زمین بازگشته و از طریق رودها دوباره به دریا می‌رسد.",
+        sec7_title: "مشاهده علمی کوچک",
+        obs1_tab: "مشاهده ۱: سکه و کشش سطحی",
+        obs2_tab: "مشاهده ۲: ناهنجاری چگالی یخ",
+        obs1_title: "روی یک سکه چند قطره آب جا می‌گیرد؟",
+        obs1_s1: "یک سکه تمیز و خشک را روی میز صاف قرار دهید.",
+        obs1_s2: "با قطره‌چکان به‌آرامی و قطره قطره روی مرکز سکه آب بریزید.",
+        obs1_s3: "پیش از سرریز شدن، گنبد کوچک آبی که روی سکه شکل می‌گیرد را از کنار نگاه کنید.",
+        obs_btn: "نمایش توضیح علمی",
+        obs1_res: "<strong>نتیجه:</strong> بسته به اندازه سکه، ۲۰ تا ۴۰ قطره آب بدون سرریز شدن روی آن جمع می‌شود. نیروی هم‌چسبی حاصل از پیوندهای هیدروژنی، کشش سطحی بالایی مانند یک پوسته کشسان ایجاد می‌کند.",
+        obs2_title: "چرا یخ روی آب شناور می‌ماند؟",
+        obs2_s1: "یک لیوان شفاف را با آب هم‌دمای اتاق پر کنید.",
+        obs2_s2: "چند قطعه یخ درون آن بیندازید و از کنار به لیوان نگاه کنید.",
+        obs2_s3: "مشاهده کنید چه نسبتی از یخ زیر آب و چه نسبتی بالای سطح آب قرار دارد.",
+        obs2_res: "<strong>نتیجه:</strong> حدود ۹۰٪ یخ زیر آب و ۱۰٪ آن بالای آب می‌ماند. هنگام یخ زدن، پیوندهای هیدروژنی شبکه بلوری شش‌ضلعیِ فضای‌دار می‌سازند که چگالی یخ (~۰.۹۱۷ g/cm³) را کمتر از آب مایع می‌کند.",
+        footer_text: "آب | آرشیو دیجیتال علم — پروژه آموزش و علم باز"
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.tr;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+      document.title = dict.brand_title;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    // Observation Tabs
+    document.querySelectorAll(".obs-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".obs-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".obs-panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.obs).classList.add("active");
+      });
+    });
+
+    function toggleResult(id) {
+      document.getElementById(id).classList.toggle("show");
+    }
+
+    // Default language: Turkish
+    setLanguage("tr");
+  </script>
+</body>
+</html>
